@@ -1,0 +1,96 @@
+{
+  "info": {
+    "_postman_id": "81a65b6e-25c5-41f8-8b58-e2d9abc394d3",
+    "name": "TransactionGraph",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34283601"
+  },
+  "item": [
+    {
+      "name": "get-node",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/graph/nodes/N4",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "graph",
+            "nodes",
+            "N4"
+          ],
+          "query": [
+            {
+              "key": "maxDepth",
+              "value": "3",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "children-transactions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/graph/N1/children-transactions?minAmount=1000&maxAmount=1500&txnType=POS",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "graph",
+            "N1",
+            "children-transactions"
+          ],
+          "query": [
+            {
+              "key": "minAmount",
+              "value": "1000",
+              "type": "text"
+            },
+            {
+              "key": "maxAmount",
+              "value": "1500",
+              "type": "text"
+            },
+            {
+              "key": "txnType",
+              "value": "POS",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "testNodeid",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/graph/test",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "graph",
+            "test"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
