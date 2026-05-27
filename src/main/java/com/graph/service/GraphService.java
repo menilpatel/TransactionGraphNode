@@ -7,6 +7,7 @@ import com.graph.model.NodeTransaction;
 import com.graph.repository.GraphRepository;
 import com.graph.response.ChildNodeResponse;
 import com.graph.response.GraphNodeResponse;
+import com.graph.response.TransactionResponse;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -136,5 +137,31 @@ public class GraphService {
     response.setAccountNumber(node.getAccountNumber());
 
     return response;
+  }
+
+  public List<TransactionResponse> getFilteredTransactions(
+      String id, Double minAmount, Double maxAmount, String txnType) {
+
+    List<GraphNode> children = repository.getChildrenByParentId().getOrDefault(id, List.of());
+
+    List<TransactionResponse> result = new ArrayList<>();
+
+    for (GraphNode child : children) {
+
+      List<NodeTransaction> filtered =
+          child.getTransactions().stream()
+              .filter(t -> minAmount == null || t.getAmount() >= minAmount)
+              .filter(t -> maxAmount == null || t.getAmount() <= maxAmount)
+              .filter(t -> txnType == null || t.getTxnType().equalsIgnoreCase(txnType))
+              .toList();
+
+      TransactionResponse response = new TransactionResponse();
+      response.setNodeId(child.getId());
+      response.setNodeName(child.getName());
+      response.setTransactions(filtered);
+      result.add(response);
+    }
+
+    return result;
   }
 }

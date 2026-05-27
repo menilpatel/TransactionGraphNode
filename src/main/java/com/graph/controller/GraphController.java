@@ -2,10 +2,13 @@ package com.graph.controller;
 
 import com.graph.repository.GraphRepository;
 import com.graph.response.GraphNodeResponse;
+import com.graph.response.TransactionResponse;
 import com.graph.service.GraphService;
+import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -32,7 +35,16 @@ public class GraphController {
 
   @GetMapping("/nodes/{id}")
   public GraphNodeResponse getNode(@PathVariable String id) {
-    // System.out.println("NODE ID: " + id);
     return graphService.getNode(id);
+  }
+
+  @GetMapping("/{id}/children-transactions")
+  public List<TransactionResponse> getFilteredTransactions(
+      @PathVariable String id,
+      @RequestParam(required = false) Double minAmount,
+      @RequestParam(required = false) Double maxAmount,
+      @RequestParam(required = false) String txnType) {
+
+    return graphService.getFilteredTransactions(id, minAmount, maxAmount, txnType);
   }
 }
